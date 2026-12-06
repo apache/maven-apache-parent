@@ -58,6 +58,11 @@ The following is a list of the items configured in this POM:
 
         Due to Nexus bug with parallel staging creation default is **false**.
 
+    - **arguments**: Additional arguments passed to the forked Maven build executed by Maven Release Plugin,
+      e.g. `mvn release:prepare -Darguments="-DskipTests"`. They are appended to `-Daether.connector.basic.parallelPut=...`.
+
+        Default is empty.
+
 - **pluginManagement**: The plugin management section specifies versions of a list of plugins. See the [Plugin Management report](./plugin-management.html) for the complete list with versions. 
     - There are used properties `version.<artifactId>` for defining each version of plugin, except:
         - `version.apache-resource-bundles` is used for: _apache-jar-resource-bundle_ and _apache-source-release-assembly-descriptor_
