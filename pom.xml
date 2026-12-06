@@ -103,6 +103,8 @@ under the License.
     <assembly.tarLongFileMode>posix</assembly.tarLongFileMode>
 
     <releaseParallelPut>false</releaseParallelPut>
+    <!-- additional arguments passed to the forked build during release, can be overridden by -Darguments=... -->
+    <arguments />
 
     <!-- atr-release-type depends on sourceReleaseAssemblyDescriptor; may be zip or tar.gz -->
     <atr-release-type>zip</atr-release-type>
@@ -297,7 +299,7 @@ under the License.
             <autoVersionSubmodules>true</autoVersionSubmodules>
             <goals>deploy</goals>
             <releaseProfiles>apache-release</releaseProfiles>
-            <arguments>-Daether.connector.basic.parallelPut=${releaseParallelPut}</arguments>
+            <arguments>-Daether.connector.basic.parallelPut=${releaseParallelPut} ${arguments}</arguments>
           </configuration>
         </plugin>
         <!-- END SNIPPET: release-plugin-configuration -->
