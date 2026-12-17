@@ -67,7 +67,7 @@ project:
       released'
     announce_release_template_url: https://maven.apache.org/atr/templates/announce_release_template.txt
     start_vote_subject: '[VOTE] Release Apache Software Foundation Parent POM {{VERSION}}'
-    start_vote_template_url: https://maven.apache.org/atr/templates/start_vote_template.txt
+    start_vote_template_url: https://maven.apache.org/atr/templates/start_vote_template_no_cycle.txt
     finish_vote_template_url: https://maven.apache.org/atr/templates/finish_vote_template.txt
     download_path_suffix: pom
     auto_archive_prior_release: true
@@ -78,6 +78,9 @@ project:
       cc:
         - dev@maven.apache.org
         - users@maven.apache.org
+    vote_result_recipients:
+      cc:
+        - private@maven.apache.org
   features:
     atr_sync: true
     atr_sync_mode: full
