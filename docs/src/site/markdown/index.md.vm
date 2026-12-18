@@ -156,6 +156,10 @@ You can set the following properties in project POM or settings.xml to enable AT
 </properties>
 ```
 
+The `atr-maven-plugin` executions `atr-check-composing` and `upload-to-atr` are defined in `pluginManagement`,
+so you can override their configuration, e.g. the list of uploaded files, in your project without redefining the profile.
+See [`atr-maven-plugin` usage](https://apache.github.io/tooling-atr-maven-plugin/usage.html) for examples.
+
 # Settings Configuration
 
 You can have a look at the page in Apache website [Publishing Maven Artifacts](https://www.apache.org/dev/publishing-maven-artifacts.html).

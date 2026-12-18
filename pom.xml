@@ -375,6 +375,28 @@ under the License.
           <groupId>org.apache.tooling</groupId>
           <artifactId>atr-maven-plugin</artifactId>
           <version>${version.atr-maven-plugin}</version>
+          <!-- executions used by push-to-atr profile, can be overridden or extended in child projects -->
+          <executions>
+            <execution>
+              <id>atr-check-composing</id>
+              <goals>
+                <goal>check-composing</goal>
+              </goals>
+            </execution>
+            <execution>
+              <id>upload-to-atr</id>
+              <goals>
+                <goal>upload</goal>
+              </goals>
+              <configuration>
+                <files>
+                  <file>${project.build.directory}/${project.artifactId}-${project.version}-source-release.${atr-release-type}</file>
+                  <file>${project.build.directory}/${project.artifactId}-${project.version}-source-release.${atr-release-type}.sha512</file>
+                  <file>${project.build.directory}/${project.artifactId}-${project.version}-source-release.${atr-release-type}.asc</file>
+                </files>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -546,27 +568,6 @@ under the License.
           <plugin>
             <groupId>org.apache.tooling</groupId>
             <artifactId>atr-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>atr-check-composing</id>
-                <goals>
-                  <goal>check-composing</goal>
-                </goals>
-              </execution>
-              <execution>
-                <id>upload-to-atr</id>
-                <goals>
-                  <goal>upload</goal>
-                </goals>
-                <configuration>
-                  <files>
-                    <file>${project.build.directory}/${project.artifactId}-${project.version}-source-release.${atr-release-type}</file>
-                    <file>${project.build.directory}/${project.artifactId}-${project.version}-source-release.${atr-release-type}.sha512</file>
-                    <file>${project.build.directory}/${project.artifactId}-${project.version}-source-release.${atr-release-type}.asc</file>
-                  </files>
-                </configuration>
-              </execution>
-            </executions>
           </plugin>
         </plugins>
       </build>
