@@ -22,7 +22,7 @@ under the License.
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <!-- for more information, see the documentation of this POM: http://maven.apache.org/pom/asf/ -->
+  <!-- for more information, see the documentation of this POM: https://maven.apache.org/pom/asf/ -->
   <groupId>org.apache</groupId>
   <artifactId>apache</artifactId>
   <version>41-SNAPSHOT</version>
@@ -55,7 +55,7 @@ under the License.
       <subscribe>announce-subscribe@apache.org</subscribe>
       <unsubscribe>announce-unsubscribe@apache.org</unsubscribe>
       <post>announce@apache.org</post>
-      <archive>https://mail-archives.apache.org/mod_mbox/www-announce/</archive>
+      <archive>https://lists.apache.org/list.html?announce@apache.org</archive>
     </mailingList>
   </mailingLists>
 
@@ -96,7 +96,7 @@ under the License.
     <sourceReleaseAssemblyDescriptor>source-release</sourceReleaseAssemblyDescriptor>
     <resourceBundleArtifact>apache-jar-resource-bundle</resourceBundleArtifact>
     <gpg.useagent>true</gpg.useagent>
-    <!-- java version used to to set maven.compiler.* -->
+    <!-- java version used to set maven.compiler.* -->
     <javaVersion>8</javaVersion>
     <minimalMavenBuildVersion>3.9</minimalMavenBuildVersion>
     <minimalJavaBuildVersion>${javaVersion}</minimalJavaBuildVersion>
