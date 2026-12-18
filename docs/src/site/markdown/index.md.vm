@@ -70,8 +70,7 @@ The following is a list of the items configured in this POM:
 - **pluginManagement**: The plugin management section specifies versions of a list of plugins. See the [Plugin Management report](./plugin-management.html) for the complete list with versions. 
     - There are used properties `version.<artifactId>` for defining each version of plugin, except:
         - `version.apache-resource-bundles` is used for: _apache-jar-resource-bundle_ and _apache-source-release-assembly-descriptor_
-        - `version.maven-plugin-tools` is used for: _maven-plugin-annotations_, _maven-plugin-plugin_ and _maven-plugin-report-plugin_
-        - `version.maven-surefire` is used for: _maven-failsafe-plugin_, _maven-surefire-plugin_ and _maven-surefire-report-plugin_
+        - `version.maven-plugin-tools` is used for: _maven-plugin-plugin_ and _maven-plugin-report-plugin_
     - The jar plugin is set to add default specification and implementation entries.
     - The resources plugin is set for $context.get("project.build.sourceEncoding").
     - The release plugin is set, via the
@@ -122,11 +121,11 @@ The profile includes the following plugins:
 
     On developer workstations it expects GnuPG agent to be available to get passphrases, while on fully unattended (CI-like) workflows the use of `MAVEN_GPG_PASSPHRASE` environment variable use is recommended.
 
-- checksum-maven-plugin
+- checksum-plugin3
 
-    Configured to create a checksum file(s) for source release as required by [Apache release distribution policy](http://www.apache.org/dev/release-distribution#sigs-and-sums).
+    Configured to create a checksum file(s) for source release as required by [Apache release distribution policy](https://infra.apache.org/release-distribution.html#sigs-and-sums).
 
-When doing a release with maven-release-plugin, this creates files in `target/checkout/target` ready to be copied to projects' [Apache `/dist/` release distribution](http://www.apache.org/dev/release-distribution) directory:
+When doing a release with maven-release-plugin, this creates files in `target/checkout/target` ready to be copied to projects' [Apache `/dist/` release distribution](https://infra.apache.org/release-distribution.html) directory:
 
 - `\${artifactId}-\${version}-source-release.[zip|tar.gz]`: the source release archive(s)
 - `\${artifactId}-\${version}-source-release.[zip|tar.gz].sha512`: their checksum(s)
@@ -162,7 +161,7 @@ See [`atr-maven-plugin` usage](https://apache.github.io/tooling-atr-maven-plugin
 
 # Settings Configuration
 
-You can have a look at the page in Apache website [Publishing Maven Artifacts](https://www.apache.org/dev/publishing-maven-artifacts.html).
+You can have a look at the page in Apache website [Publishing Maven Artifacts](https://infra.apache.org/publishing-maven-artifacts.html).
 
 You can test your environment setup using `-Papache-release` with the command line.
 
