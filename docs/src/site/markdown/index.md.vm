@@ -54,6 +54,16 @@ The following is a list of the items configured in this POM:
               <maven.compiler.release>\${javaVersion}</maven.compiler.release>
             ```
 
+        On JDK 9 and newer, `maven.compiler.release` takes precedence over `maven.compiler.source` and `maven.compiler.target`:
+        a project that only sets `maven.compiler.source` and `maven.compiler.target` is still compiled with `--release $context.get("javaVersion")`,
+        and its own values are silently ignored. Set the `javaVersion` property instead:
+
+        ```unknown
+          <properties>
+            <javaVersion>17</javaVersion>
+          </properties>
+        ```
+
     - **releaseParallelPut**: When doing a release, this property controls whether artifacts are uploaded in parallel (true) or sequentially (false).
 
         Due to Nexus bug with parallel staging creation default is **false**.
@@ -169,6 +179,11 @@ You can test your environment setup using `-Papache-release` with the command li
 # Notices
 
 - Since version **36**, the `javaVersion` property has been introduced to define the Java version used for the `maven.compiler.*` properties.
+
+    Up to version 35, `maven.compiler.release` was derived from `maven.compiler.target`, so overriding `maven.compiler.target` was enough.
+    Since version 36 it is derived from `javaVersion`: projects upgrading from an older parent that set `maven.compiler.source` and `maven.compiler.target`
+    must set `javaVersion` (or `maven.compiler.release`) instead, otherwise they are compiled for Java $context.get("javaVersion") on JDK 9 and newer.
+
 - Since version **32** `maven-site-plugin:attach-descriptor` was removed from `plugins` section.
 
     Publishing a site descriptor is only needed in project parent poms, child projects not need publish it.
