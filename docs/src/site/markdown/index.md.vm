@@ -70,7 +70,7 @@ The following is a list of the items configured in this POM:
 - **pluginManagement**: The plugin management section specifies versions of a list of plugins. See the [Plugin Management report](./plugin-management.html) for the complete list with versions. 
     - There are used properties `version.<artifactId>` for defining each version of plugin, except:
         - `version.apache-resource-bundles` is used for: _apache-jar-resource-bundle_ and _apache-source-release-assembly-descriptor_
-        - `version.maven-plugin-tools` is used for: _maven-plugin-plugin_ and _maven-plugin-report-plugin_
+        - `version.maven-plugin-tools` is used for: _maven-plugin-plugin_ and _maven-plugin-report-plugin_; it can also be used in child projects for the _maven-plugin-annotations_ dependency
     - The jar plugin is set to add default specification and implementation entries.
     - The resources plugin is set for $context.get("project.build.sourceEncoding").
     - The release plugin is set, via the
