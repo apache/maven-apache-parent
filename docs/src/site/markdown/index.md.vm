@@ -168,6 +168,7 @@ You can test your environment setup using `-Papache-release` with the command li
 
 # Notices
 
+- Since version **41**, `apache-rat-plugin` in `pluginManagement` configures default `inputExcludes` (such as `**/.gitignore`, `**/.gitattributes`, `.asf.yaml`, `dependency-reduced-pom.xml`, and local tooling/CI files).
 - Since version **36**, the `javaVersion` property has been introduced to define the Java version used for the `maven.compiler.*` properties.
 - Since version **32** `maven-site-plugin:attach-descriptor` was removed from `plugins` section.
 

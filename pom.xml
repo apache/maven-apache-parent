@@ -370,6 +370,28 @@ under the License.
           <groupId>org.apache.rat</groupId>
           <artifactId>apache-rat-plugin</artifactId>
           <version>${version.apache-rat-plugin}</version>
+          <configuration>
+            <inputExcludes combine.children="append">
+              <!-- Git configuration files and the linked worktree pointer -->
+              <exclude>.git</exclude>
+              <exclude>**/.gitignore</exclude>
+              <exclude>**/.gitattributes</exclude>
+              <exclude>.java-version</exclude>
+              <!-- Jenkins job with local Maven repository -->
+              <exclude>.repository/**</exclude>
+              <!-- Hudson Maven3 integration log -->
+              <exclude>.maven/spy.log</exclude>
+              <!-- Maven shade plugin -->
+              <exclude>dependency-reduced-pom.xml</exclude>
+              <!-- ASF infrastructure configuration -->
+              <exclude>.asf.yaml</exclude>
+              <!-- Developer tooling: version managers / direnv (local, not project source) -->
+              <exclude>.sdkmanrc</exclude>
+              <exclude>.tool-versions</exclude>
+              <exclude>.envrc</exclude>
+              <exclude>.mise.toml</exclude>
+            </inputExcludes>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.apache.tooling</groupId>
