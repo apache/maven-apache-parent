@@ -126,6 +126,10 @@ The profile includes the following plugins:
 
     Configured to create a checksum file(s) for source release as required by [Apache release distribution policy](http://www.apache.org/dev/release-distribution#sigs-and-sums).
 
+- cyclonedx-maven-plugin
+
+    Configured to generate and attach a CycloneDX Software Bill of Materials (SBOM) via `makeAggregateBom` during the `package` phase.
+
 When doing a release with maven-release-plugin, this creates files in `target/checkout/target` ready to be copied to projects' [Apache `/dist/` release distribution](http://www.apache.org/dev/release-distribution) directory:
 
 - `\${artifactId}-\${version}-source-release.[zip|tar.gz]`: the source release archive(s)
@@ -168,6 +172,7 @@ You can test your environment setup using `-Papache-release` with the command li
 
 # Notices
 
+- Since version **41**, the `apache-release` profile includes `cyclonedx-maven-plugin` (`makeAggregateBom`) to generate and publish a CycloneDX SBOM on ASF releases.
 - Since version **36**, the `javaVersion` property has been introduced to define the Java version used for the `maven.compiler.*` properties.
 - Since version **32** `maven-site-plugin:attach-descriptor` was removed from `plugins` section.
 
