@@ -52,7 +52,13 @@ The following is a list of the items configured in this POM:
 
             ```unknown
               <maven.compiler.release>\${javaVersion}</maven.compiler.release>
+              <maven.compiler.source>\${javaVersion}</maven.compiler.source>
+              <maven.compiler.target>\${javaVersion}</maven.compiler.target>
             ```
+
+        > **Note:** On JDK 9+, `maven.compiler.release` takes precedence over `maven.compiler.source` and `maven.compiler.target` in `maven-compiler-plugin` and `maven-javadoc-plugin`. A child POM that sets `maven.compiler.source` or `maven.compiler.target` without also setting `javaVersion` (or overriding `maven.compiler.release`) will have its `source`/`target` levels ignored; since version **41**, the `enforce-compiler-properties` enforcer execution fails the build when `maven.compiler.source` or `maven.compiler.target` differs from `javaVersion` on JDK 9+.
+        >
+        > If your project intentionally needs different `source` and `target` levels (or per-profile targets) that cannot be expressed with `--release`, override `<release>` in the `maven-compiler-plugin` configuration (avoid blanking the `maven.compiler.release` property, as `maven-javadoc-plugin` fails on an empty string) and skip the `enforce-compiler-properties` execution of `maven-enforcer-plugin`.
 
     - **releaseParallelPut**: When doing a release, this property controls whether artifacts are uploaded in parallel (true) or sequentially (false).
 
@@ -168,6 +174,7 @@ You can test your environment setup using `-Papache-release` with the command li
 
 # Notices
 
+- Since version **41**, on JDK 9+ the `jdk9+` profile also enforces (via the `enforce-compiler-properties` execution of `maven-enforcer-plugin`) that `maven.compiler.source` and `maven.compiler.target` match `javaVersion`, so child POMs setting `source`/`target` without updating `javaVersion` fail loudly instead of silently compiling with `--release ${javaVersion}`.
 - Since version **36**, the `javaVersion` property has been introduced to define the Java version used for the `maven.compiler.*` properties.
 - Since version **32** `maven-site-plugin:attach-descriptor` was removed from `plugins` section.
 
