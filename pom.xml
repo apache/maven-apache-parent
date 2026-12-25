@@ -591,7 +591,40 @@ under the License.
       <properties>
         <!-- https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html, affects m-compiler-p and m-javadoc-p -->
         <maven.compiler.release>${javaVersion}</maven.compiler.release>
+        <!-- also set source/target so enforcer can detect when a child overrides them without updating javaVersion -->
+        <maven.compiler.source>${javaVersion}</maven.compiler.source>
+        <maven.compiler.target>${javaVersion}</maven.compiler.target>
       </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-enforcer-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>enforce-compiler-properties</id>
+                <goals>
+                  <goal>enforce</goal>
+                </goals>
+                <configuration>
+                  <rules>
+                    <requireProperty>
+                      <property>maven.compiler.source</property>
+                      <regex>\Q${javaVersion}\E</regex>
+                      <regexMessage>maven.compiler.source (${maven.compiler.source}) differs from javaVersion (${javaVersion}). On JDK 9+, maven.compiler.release is set to ${javaVersion} and takes precedence over maven.compiler.source/target. Set &lt;javaVersion&gt; instead of maven.compiler.source/target, or override maven.compiler.release (and skip execution 'enforce-compiler-properties' if source/target intentionally differ from javaVersion).</regexMessage>
+                    </requireProperty>
+                    <requireProperty>
+                      <property>maven.compiler.target</property>
+                      <regex>\Q${javaVersion}\E</regex>
+                      <regexMessage>maven.compiler.target (${maven.compiler.target}) differs from javaVersion (${javaVersion}). On JDK 9+, maven.compiler.release is set to ${javaVersion} and takes precedence over maven.compiler.source/target. Set &lt;javaVersion&gt; instead of maven.compiler.source/target, or override maven.compiler.release (and skip execution 'enforce-compiler-properties' if source/target intentionally differ from javaVersion).</regexMessage>
+                    </requireProperty>
+                  </rules>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
     </profile>
     <profile>
       <id>only-eclipse</id>
