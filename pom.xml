@@ -592,6 +592,33 @@ under the License.
         <!-- https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html, affects m-compiler-p and m-javadoc-p -->
         <maven.compiler.release>${javaVersion}</maven.compiler.release>
       </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-enforcer-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>enforce-compiler-properties</id>
+                <goals>
+                  <goal>enforce</goal>
+                </goals>
+                <configuration>
+                  <rules>
+                    <banPropertyPrefix>
+                      <prefixes>
+                        <prefix>maven.compiler.source</prefix>
+                        <prefix>maven.compiler.target</prefix>
+                      </prefixes>
+                      <message>Do not set maven.compiler.source or maven.compiler.target on JDK 9+. maven.compiler.release is set to ${javaVersion} and takes precedence over maven.compiler.source/target. Set &lt;javaVersion&gt; instead, or configure &lt;release&gt;/&lt;source&gt;/&lt;target&gt; on maven-compiler-plugin (or skip execution 'enforce-compiler-properties' if those properties are intentionally required).</message>
+                    </banPropertyPrefix>
+                  </rules>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
     </profile>
     <profile>
       <id>only-eclipse</id>
