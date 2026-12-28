@@ -64,6 +64,10 @@ The following is a list of the items configured in this POM:
           </properties>
         ```
 
+        Since version **41**, the `enforce-compiler-properties` execution of `maven-enforcer-plugin` bans the `maven.compiler.source` and `maven.compiler.target` properties on JDK 9+ so this mismatch fails the build instead of compiling silently with `--release $context.get("javaVersion")`.
+
+        If your project intentionally needs distinct `source` and `target` levels (or per-profile targets) that cannot be expressed with `--release`, configure `<release>` (along with `<source>`/`<target>`) directly in the `maven-compiler-plugin` configuration (avoid blanking the `maven.compiler.release` property, as `maven-javadoc-plugin` fails on an empty string). If you must define `maven.compiler.source` or `maven.compiler.target` as properties, also skip the `enforce-compiler-properties` execution of `maven-enforcer-plugin`.
+
     - **releaseParallelPut**: When doing a release, this property controls whether artifacts are uploaded in parallel (true) or sequentially (false).
 
         Due to Nexus bug with parallel staging creation default is **false**.
@@ -178,6 +182,7 @@ You can test your environment setup using `-Papache-release` with the command li
 
 # Notices
 
+- Since version **41**, on JDK 9+ the `jdk9+` profile bans the `maven.compiler.source` and `maven.compiler.target` properties via the `enforce-compiler-properties` execution of `maven-enforcer-plugin`.
 - Since version **36**, the `javaVersion` property has been introduced to define the Java version used for the `maven.compiler.*` properties.
 
     Up to version 35, `maven.compiler.release` was derived from `maven.compiler.target`, so overriding `maven.compiler.target` was enough.
